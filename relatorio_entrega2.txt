@@ -1,0 +1,65 @@
+# DOCUMENTO QUE ACOMPANHA A 2ª ENTREGA DO PROJETO DE SD
+
+1) Quais dos seguintes requisitos foram corretamente resolvidos?
+Abaixo de cada requisito, respondam: "Sim" ou "Não" ou "Sim mas com erros: [enumerar sucintamente os erros]"
+
+- Estender o sistema para permitir nós replicados:
+Sim
+
+- Difusão baseada em blocos (e não transações individuais):
+Sim
+
+- Variantes não-bloqueantes dos comandos:
+Sim
+
+- Funcionalidade de atrasar, no nó, a execução de cada pedido:
+Sim
+
+- Suporte ao lançamento de novos nós a qualquer ponto no tempo:
+Sim
+
+- Tolerância a falhas silenciosas dos nós:
+Sim
+
+
+2) Descrevam sucintamente as principais alterações que o grupo aplicou a cada componente indicada abaixo (máx. 800 palavras)
+Idealmente, componham uma lista de itens (cada um iniciado por um hífen, tal como a listagem dos requisitos apresentada acima).
+Refiram ainda se houve alterações aos argumentos de linha de comando dos executáveis, quais foram e qual a sua justificação.
+
+Aos .proto: 
+- Adicionámos ao node-sequencer o deliverBlock para conseguirmos pedir os blocos ao sequenciador
+
+Ao programa do Cliente:
+- Criámos as funções assíncronas
+- Criámos um loop para caso o nó esteja indisponível, o cliente tentar o próximo nó da lista, desde que tenha sido passado como argumento de entrada esse nó
+- Adicionámos o envio do delay
+
+Ao programa do Nó:
+- Adicionámos uma classe de Delay, que antes de executar qualquer função, espera o seu tempo(delay).
+- Adicionámos uma thread no nodeMain, para ir atualizando todos os nós, a partir da função syncWithSequencer(), e sempre que é inicializado um novo nó, ele é atualizado com a informação de todos os blocos
+- Trocámos o DeliverTransaction por deliverBlock
+- Agora ele recebe um bloco do sequenciador e vamos percorrer esse bloco e executar cada transação individualmente
+
+Ao programa do Sequenciador:
+- Agora o sequenciador pode receber mais 2 argumentos, um que é o número máximo de transações por blocos, e o outro que é o tempo até um bloco fechar
+- Adicionámos um timer, para quando a primeira transação de cada bloco é enviada, ele comecar a contar, e fecha o bloco após esse tempo, ou após o número máximo de transações permitido por bloco
+- Ele agora devolve um bloco com transações em vez de transações individuais
+
+
+
+3) Na vossa solução, as transações recebidas pelo sequenciador levam algum identificador?
+Se sim, expliquem brevemente o formato e como é gerado o identificador (máx. 100 palavras)
+Não, a ordenação é feita pelo sequenciador, que junta as transações em blocos, e atribui um número a esse bloco 
+
+
+4) Como foi frisado na primeira aula teórica, não é aceitável o uso de GenAI/Code Copilots para gerar código usado diretamente no projeto.
+Tendo isto em conta, respondam brevemente às seguintes 3 perguntas:
+
+i) Os membros do grupo conseguem explicar o código submetido se tal for perguntado na discussão do projeto (feita sem recurso a AI)?
+Sim
+
+ii) Os membros do grupo conseguem defender todas as decisões de desenho e implementação se tal for perguntado na discussão do projeto (feita sem recurso a AI)?
+Sim
+
+iii) Usaram alguma(s) ferramenta(s) de AI? Se sim, para que uso?
+Sim. Usámos pontualmente para esclarecer dúvidas sobre sincronização de threads e para ajuda na implementação do timer.

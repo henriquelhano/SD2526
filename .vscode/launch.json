@@ -1,0 +1,48 @@
+{
+    // Use IntelliSense to learn about possible attributes.
+    // Hover to view descriptions of existing attributes.
+    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+
+
+        {
+            "type": "java",
+            "name": "Current File",
+            "request": "launch",
+            "mainClass": "${file}"
+        },
+        {
+            "type": "java",
+            "name": "ClientMain",
+            "request": "launch",
+            "mainClass": "pt.tecnico.blockchainist.client.ClientMain",
+            "projectName": "client",
+            "args": [
+                "localhost:2001:Org1"
+            ]
+        },
+        {
+            "type": "java",
+            "name": "NodeMain",
+            "request": "launch",
+            "mainClass": "pt.tecnico.blockchainist.node.NodeMain",
+            "projectName": "node",
+            "args": [
+                "2001",
+                "Org1",
+                "localhost:4000",
+            ]
+        },
+        {
+            "type": "java",
+            "name": "SequencerMain",
+            "request": "launch",
+            "mainClass": "pt.tecnico.blockchainist.sequencer.SequencerMain",
+            "projectName": "sequencer",
+            "args": [
+                "4000"
+            ]
+        }
+    ]
+}
