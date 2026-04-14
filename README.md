@@ -78,5 +78,5 @@ mvn exec:java -Dexec.args="<host>:<port>:<organization> [<host>:<port>:<organiza
 ### Final Grade
 - First Part: 6.17 out of 7.00
 - Second Part: 4.48 out of 7.00
-- Third Part: 
-- Final Grade:  out of 20.00
+- Third Part: 4.9 out of 6.00
+- Final Grade: 15.55 out of 20.00
